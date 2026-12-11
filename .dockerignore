@@ -1,0 +1,6 @@
+venv/
+.idea/
+.git/
+__pycache__/
+.pytest_cache/
+reports/allure-results/

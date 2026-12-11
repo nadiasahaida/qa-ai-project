@@ -1,0 +1,24 @@
+repos:
+  - repo: local
+    hooks:
+      - id: flake8
+        name: flake8 (PEP8)
+        entry: python -m flake8
+        language: system
+        types: [python]
+      - id: no-time-sleep
+        name: заборона time.sleep у UI-тестах
+        entry: python -c "import re,sys;bad=[f for f in sys.argv[1:] if re.search(r'time\.sleep\s*\(',open(f,encoding='utf-8').read())];print('time.sleep знайдено:',bad) if bad else 0;sys.exit(1 if bad else 0)"
+        language: system
+        files: ^(tests|pages)/.*\.py$
+      - id: block-secrets
+        name: пошук секретів
+        entry: python .claude/hooks/block_secrets.py
+        language: system
+        pass_filenames: false
+        verbose: false
+      - id: check-feature
+        name: синтаксис .feature
+        entry: python tools/check_feature.py
+        language: system
+        files: \.feature$

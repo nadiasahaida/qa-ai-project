@@ -1,0 +1,20 @@
+# Віртуальне середовище та IDE
+venv/
+.venv/
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Звіти (папку reports/ зберігає лише .gitkeep)
+reports/*
+!reports/.gitkeep
+allure-results/
+allure-report/
+
+# Секрети
+.env
+.env.*
